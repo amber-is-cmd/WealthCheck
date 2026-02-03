@@ -5,8 +5,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath: process.env.NODE_ENV === 'production' ? '/WealthCheck' : '',
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/WealthCheck/' : '',
+  // Remove basePath for Netlify - only needed for GitHub Pages subdirectory
+  // basePath: '/WealthCheck',
+  // assetPrefix: '/WealthCheck/',
 }
 
 module.exports = nextConfig
