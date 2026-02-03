@@ -83,6 +83,9 @@ export function useAuth() {
   }, [loadProfile])
 
   const signUp = async (email: string, password: string) => {
+    if (!isSupabaseConfigured) {
+      return { user: null, error: 'Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY environment variables.' }
+    }
     setState(prev => ({ ...prev, loading: true, error: null }))
     try {
       const { data, error } = await supabase.auth.signUp({
@@ -105,6 +108,9 @@ export function useAuth() {
   }
 
   const signIn = async (email: string, password: string) => {
+    if (!isSupabaseConfigured) {
+      return { user: null, profile: null, error: 'Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY environment variables.' }
+    }
     setState(prev => ({ ...prev, loading: true, error: null }))
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
