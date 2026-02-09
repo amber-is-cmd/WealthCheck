@@ -125,6 +125,7 @@ export interface ApiResponse<T> {
 export interface SearchResult {
   symbol: string
   name: string
-  type?: string
+  type?: 'stock' | 'crypto'
   exchange?: string
+  coinGeckoId?: string // For crypto price lookups
 }
